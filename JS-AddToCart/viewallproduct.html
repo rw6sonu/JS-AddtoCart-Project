@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View All Products</title>
+    <!-- icon file  -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- bootstrap file file -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <!-- css file -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <!-- font file attachment -->
+    <link rel="stylesheet" href="./assets/css/font.css">
+    <!-- font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <p>Free shipping on all U.S. orders $50+</p>
+
+        <nav class="navbar px-3 pb-3">
+            <div class="col-4">
+                <div class="collapse navbar-collapse d-flex justify-content-between p-2 " id="navbarNav">
+                    <ul class="navbar-nav d-flex flex-row ">
+                        <li class="nav-item ">
+                            <a class="nav-link active fs-6" href="#">Home <i class="bi bi-chevron-down ms-2"></i></a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link fs-6" href="#">Shop <i class="bi bi-chevron-down ms-2"></i></a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link fs-6" href="#">Product <i class="bi bi-chevron-down ms-2"></i></a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link fs-6" href="#">Pages <i class="bi bi-chevron-down ms-2"></i></a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link fs-6" href="#">Blog <i class="bi bi-chevron-down ms-2"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-4 d-flex justify-content-center">
+                <a class="navbar-brand" href="#">
+                    <img src="./images/logo.png" alt="logo" class="logo">
+                </a>
+            </div>
+
+
+            <div class="col-4 d-flex justify-content-end ">
+                <div class="icons d-flex">
+                    <a href="#"><i class="bi bi-search "></i></a>
+                    <a href="#"><i class="bi bi-person"></i></a>
+                    <a href="#"><i class="bi bi-star"></i></a>
+                    <a href="./cart.html"><i class="bi bi-bag"></i></a>
+                </div>
+            </div>
+
+        </nav>
+        <div aria-label="breadcrumb" class="w-100 pt-4 ">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item "><a href="./index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page"><a href="#">View All Product </a></li>
+            </ol>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2 class="text-center mt-5 mb-5">View All Product</h2>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price ($)</th>
+                        <th>Stock</th>
+                        <th>Color</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody"></tbody>
+            </table>
+            <div class="modal fade" id="editModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content p-3">
+          <h5>Edit Product</h5>
+          <input type="hidden" id="editId">
+          <div class="mb-2">
+            <label>Name:</label>
+            <input type="text" id="editName" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Price:</label>
+            <input type="number" id="editPrice" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Stock:</label>
+            <input type="number" id="editStock" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Color:</label>
+            <input type="text" id="editColor" class="form-control">
+          </div>
+          <button class="btn btn-success" onclick="saveEdit()">Save</button>
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+        </div>
+        
+    </main>
+    <footer></footer>
+    <script>
+let Product = [];
+
+const defaultProducts = [
+  { id:"101", name:"Scalp Moisturizing Cream", price:"29.00", qty:1, stock:10, color:"Black", img:"./images/Product-img1.jpg", description:"Complexion-perfecting natural foundation..." },
+  { id:"102", name:"Enriched Hand & Body Wash", price:"23.00", qty:1, stock:10, color:"Magenta", img:"./images/Product-img2.jpg", description:"Complexion-perfecting natural foundation..." },
+  { id:"103", name:"Enriched Hand Wash", price:"25.00", qty:1, stock:10, color:"Violet", img:"./images/Product-img3.jpg", description:"Complexion-perfecting natural foundation..." },
+  { id:"104", name:"Enriched Duo", price:"31.00", qty:1, stock:10, color:"Black", img:"./images/Product-img4.jpg", description:"Complexion-perfecting natural foundation..." }
+];
+
+// Seed default products only once
+if (!localStorage.getItem("Product")) {
+  localStorage.setItem("Product", JSON.stringify(defaultProducts));
+}
+
+// Render products in table
+function renderProducts() {
+  Product = JSON.parse(localStorage.getItem("Product")) || [];
+  const tableBody = document.getElementById("productTableBody");
+  tableBody.innerHTML = "";
+
+  Product.forEach((prod, index) => {
+    tableBody.innerHTML += `
+      <tr>
+        <td>${prod.id}</td>
+        <td><img src="${prod.img}" width="60"></td>
+        <td>${prod.name}</td>
+        <td>${parseFloat(prod.price).toFixed(2)}</td>
+        <td>${prod.stock}</td>
+        <td>${prod.color}</td>
+        <td>
+          <button class="btn btn-sm btn-primary" onclick="editProduct(${index})">Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteProduct(${index})">Delete</button>
+        </td>
+      </tr>`;
+  });
+}
+
+// Edit product (simple demo)
+function editProduct(index) {
+  prompt("Edit product: " + Product[index].name);
+
+}
+
+// Delete product
+function deleteProduct(index) {
+  if (confirm("Delete this product?")) {
+    Product.splice(index, 1);
+    localStorage.setItem("Product", JSON.stringify(Product));
+    renderProducts();
+  }
+}
+
+
+window.onload = renderProducts;
+</script>
+
+
+</body>
+
+</html>

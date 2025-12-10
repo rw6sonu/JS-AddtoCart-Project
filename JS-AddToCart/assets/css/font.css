@@ -1,0 +1,19 @@
+
+@font-face {
+    font-family: "Heading Now";
+    src: url("https://db.onlinewebfonts.com/t/7f8a5a9ce693fba74fd11c1e18a88797.eot");
+    src: url("https://db.onlinewebfonts.com/t/7f8a5a9ce693fba74fd11c1e18a88797.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/7f8a5a9ce693fba74fd11c1e18a88797.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/7f8a5a9ce693fba74fd11c1e18a88797.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/7f8a5a9ce693fba74fd11c1e18a88797.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/7f8a5a9ce693fba74fd11c1e18a88797.svg#Heading Now")format("svg");
+}
+@font-face {
+    font-family: "National Primary";
+    src: url("https://db.onlinewebfonts.com/t/7d4e4ccc3488c9fa7bc087f5ad2052d5.eot");
+    src: url("https://db.onlinewebfonts.com/t/7d4e4ccc3488c9fa7bc087f5ad2052d5.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/7d4e4ccc3488c9fa7bc087f5ad2052d5.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/7d4e4ccc3488c9fa7bc087f5ad2052d5.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/7d4e4ccc3488c9fa7bc087f5ad2052d5.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/7d4e4ccc3488c9fa7bc087f5ad2052d5.svg#National Primary")format("svg");
+}
